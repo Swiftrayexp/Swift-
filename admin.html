@@ -69,7 +69,8 @@ message.textContent=error.message;
 return;
 }
 
-if(data.user.id!=="14dea58b-260b-4d6c-81fd-3049ec6d0075"){
+if(data.user.id!=="ab27bd08-8987-4b2b-9b65-9b0391475e37
+   "){
 await client.auth.signOut();
 message.textContent="This account is not authorised.";
 return;
@@ -170,7 +171,8 @@ document.getElementById("login").classList.remove("hidden");
 
 client.auth.getSession().then(({data})=>{
 if(data.session){
-if(data.session.user.id==="14dea58b-260b-4d6c-81fd-3049ec6d0075"){
+if(data.session.user.id==("ab27bd08-8987-4b2b-9b65-9b0391475e37
+                          "){
 document.getElementById("login").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
 loadOrders();
