@@ -50,36 +50,39 @@ small{color:#52677f}
 <script>
 const client = window.supabase.createClient(
 "https://qitqqhvsfuwfrcbysogu.supabase.co",
-"sb_publishable_C458ljOwMFB5ghN6L5Cpzg_8_84z9fK"
-);
+"sb_publishable_C458ljOwMFB5ghN6L5Cpzg_8_84z9fK"async function login(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginMessage");
 
-async function login(){
-const email=document.getElementById("email").value;
-const password=document.getElementById("password").value;
-const message=document.getElementById("loginMessage");
+  message.textContent = "Signing in...";
 
-message.textContent="Signing in...";
+  try {
+    const {data, error} = await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
-const {data,error}=await client.auth.signInWithPassword({
-email,password
-});
+    if(error){
+      message.textContent = error.message;
+      return;
+    }
 
-if(error){
-message.textContent=error.message;
-return;
+    if(data.user.id !== "ab27bd08-8987-4b2b-9b65-9b0391475e37"){
+      await client.auth.signOut();
+      message.textContent = "This account is not authorised.";
+      return;
+    }
+
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    message.textContent = "";
+    loadOrders();
+
+  } catch(error) {
+    message.textContent = "Error: " + error.message;
+  }
 }
-
-if(data.user.id !== "ab27bd08-8987-4b2b-9b65-9b0391475e37"){
-await client.auth.signOut();
-message.textContent="This account is not authorised.";
-return;
-}
-
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-loadOrders();
-}
-
 async function loadOrders(){
 const area=document.getElementById("orders");
 area.textContent="Loading orders...";
