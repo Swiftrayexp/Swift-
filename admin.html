@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWIFTRAY Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#eef4fc;margin:0;color:#17345b}
+header{background:#0756bd;color:white;padding:22px;text-align:center}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px}
+input,button,select{width:100%;padding:13px;margin:8px 0;box-sizing:border-box;border-radius:7px;font-size:15px}
+input,select{border:1px solid #ccd7e5}
+button{background:#0756bd;color:white;border:0;font-weight:bold}
+.order{border:1px solid #dce5f1;padding:15px;border-radius:9px;margin:12px 0}
+small{color:#52677f}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>SWIFTRAY</h1>
+<p>Rider Administration Dashboard</p>
+</header>
+
+<main>
+<div class="card" id="login">
+<h2>Ray's Login</h2>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Sign In</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h2>Welcome, Ray!</h2>
+<button onclick="loadOrders()">Refresh Orders</button>
+<button onclick="logout()">Sign Out</button>
+</div>
+<div class="card">
+<h2>Delivery Orders</h2>
+<div id="orders">Loading orders...</div>
+</div>
+</div>
+</main>
+
+<script>
+const client = window.supabase.createClient(
+"https://qitqqhvsfuwfrcbysogu.supabase.co",
+"sb_publishable_C458ljOwMFB5ghN6L5Cpzg_8_84z9fK"
+);
+
+async function login(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const message=document.getElementById("loginMessage");
+
+message.textContent="Signing in...";
+
+const {data,error}=await client.auth.signInWithPassword({
+email,password
+});
+
+if(error){
+message.textContent=error.message;
+return;
+}
+
+if(data.user.id!=="14dea58b-260b-4d6c-81fd-3049ec6d0075"){
+await client.auth.signOut();
+message.textContent="This account is not authorised.";
+return;
+}
+
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+loadOrders();
+}
+
+async function loadOrders(){
+const area=document.getElementById("orders");
+area.textContent="Loading orders...";
+
+const {data,error}=await client
+.from("orders")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+area.textContent="Could not load orders: "+error.message;
+return;
+}
+
+area.replaceChildren();
+
+if(!data || data.length===0){
+area.textContent="No delivery orders yet.";
+return;
+}
+
+data.forEach(order=>{
+const card=document.createElement("div");
+card.className="order";
+
+const heading=document.createElement("h3");
+heading.textContent="Order #"+order.order_number;
+card.appendChild(heading);
+
+[
+"Customer: "+order.customer_name,
+"Phone: "+order.customer_phone,
+"Pickup: "+order.pickup_location,
+"Destination: "+order.delivery_location,
+"Package: "+(order.package_details||"Not specified"),
+"Payment: "+order.payment_method,
+"Current status: "+order.status
+].forEach(value=>{
+const p=document.createElement("p");
+p.textContent=value;
+card.appendChild(p);
+});
+
+const select=document.createElement("select");
+["Pending","Accepted","Picked Up","In Transit","Delivered","Cancelled"].forEach(status=>{
+const option=document.createElement("option");
+option.value=status;
+option.textContent=status;
+option.selected=status===order.status;
+select.appendChild(option);
+});
+card.appendChild(select);
+
+const button=document.createElement("button");
+button.textContent="Update Delivery Status";
+button.onclick=()=>updateStatus(order.id,select.value,button);
+card.appendChild(button);
+
+area.appendChild(card);
+});
+}
+
+async function updateStatus(id,status,button){
+button.disabled=true;
+button.textContent="Updating...";
+
+const {error}=await client
+.from("orders")
+.update({status:status})
+.eq("id",id);
+
+if(error){
+alert("Update failed: "+error.message);
+}else{
+alert("Delivery status updated!");
+}
+
+button.disabled=false;
+button.textContent="Update Delivery Status";
+loadOrders();
+}
+
+async function logout(){
+await client.auth.signOut();
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+
+client.auth.getSession().then(({data})=>{
+if(data.session){
+if(data.session.user.id==="14dea58b-260b-4d6c-81fd-3049ec6d0075"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+loadOrders();
+}else{
+client.auth.signOut();
+}
+}
+});
+</script>
+</body>
+</html>
