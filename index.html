@@ -4,150 +4,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SWIFTRAY | Fast. Reliable. Delivered.</title>
+<title>SWIFTRAY - Delivery Service</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#14233d;background:#f4f8ff}
-header{background:#0754c8;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
-.hero{background:linear-gradient(130deg,#0645a5,#1685ef);color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:42px;margin:0 0 12px}
-.hero p{font-size:18px}
-.btn{background:#ffca28;color:#14233d;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}
-section{padding:38px 7%}
-h2{text-align:center;color:#0754c8}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card,.booking{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 15px #dce7f5}
-.card{text-align:center;font-weight:bold}
-.booking{max-width:600px;margin:auto}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #cbd7e8;border-radius:7px;font-size:16px}
-label{font-weight:bold}
-.submit{width:100%;background:#0754c8;color:white;border:0;padding:15px;border-radius:8px;font-size:17px;font-weight:bold}
-#estimate{font-size:20px;font-weight:bold;color:#0754c8}
-footer{background:#09264d;color:white;text-align:center;padding:30px}
-.small{font-size:13px;color:#61718a}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8ff;color:#17243a}
+header{background:#0756bd;color:white;padding:25px 18px;text-align:center}
+header h1{font-size:34px;margin:0}
+header p{margin-bottom:0}
+nav{background:#fff;padding:15px;text-align:center}
+nav a{color:#0756bd;text-decoration:none;font-weight:bold;margin:0 10px}
+.hero{background:linear-gradient(135deg,#0756bd,#168bfa);color:white;text-align:center;padding:65px 20px}
+.hero h2{font-size:32px}
+.btn{display:inline-block;background:white;color:#0756bd;padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{padding:35px 20px;text-align:center}
+.card{background:white;padding:23px;margin:15px auto;border-radius:12px;max-width:450px;box-shadow:0 3px 12px #dce5f1}
+input,select,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd7e5;border-radius:7px;font-size:16px}
+button{background:#0756bd;color:white;border:0;padding:15px;width:100%;border-radius:7px;font-size:16px;font-weight:bold}
+footer{background:#082c59;color:white;text-align:center;padding:25px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">SWIFTRAY</div>
-<nav>
-<a href="#services">Services</a>
-<a href="#book">Book Delivery</a>
-<a href="#contact">Contact</a>
-</nav>
+<h1>SWIFTRAY</h1>
+<p>Fast, Safe & Reliable Delivery</p>
 </header>
 
-<div class="hero">
-<h1>FAST. RELIABLE. DELIVERED.</h1>
-<p>Your trusted delivery service in Abeokuta and beyond.</p>
-<a href="#book" class="btn">BOOK A DELIVERY</a>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#order">Book Delivery</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Delivery Made Easy!</h2>
+<p>Your trusted delivery service in Abeokuta.</p>
+<p>We deliver your packages safely and on time.</p>
+<a class="btn" href="#order">Book a Delivery</a>
 </div>
 
 <section id="services">
-<h2>Our Delivery Services</h2>
-<div class="cards">
-<div class="card">📦<p>Parcel Delivery</p></div>
-<div class="card">🍔<p>Food Delivery</p></div>
-<div class="card">🛒<p>Grocery Shopping</p></div>
-<div class="card">📄<p>Documents</p></div>
-<div class="card">🛍️<p>Shopping Delivery</p></div>
+<h2>Our Services</h2>
+<div class="card">
+<h3>📦 Package Delivery</h3>
+<p>Safe and reliable delivery of your packages.</p>
+</div>
+<div class="card">
+<h3>🏍️ Motorcycle Dispatch</h3>
+<p>Fast local dispatch services around Abeokuta.</p>
+</div>
+<div class="card">
+<h3>🤝 Reliable Service</h3>
+<p>Your satisfaction and convenience matter to us.</p>
 </div>
 </section>
 
-<section id="book">
+<section id="order">
 <h2>Book Your Delivery</h2>
-<div class="booking">
+<div class="card">
 <form id="deliveryForm">
-<label>Your full name</label>
-<input id="name" required placeholder="Enter your name">
-
-<label>Phone number</label>
-<input id="phone" type="tel" required placeholder="Your phone number">
-
-<label>Delivery type</label>
-<select id="type">
-<option>Parcel</option>
-<option>Food</option>
-<option>Groceries</option>
-<option>Shopping</option>
-<option>Documents</option>
-<option>Other</option>
-</select>
-
-<label>Pickup address</label>
-<textarea id="pickup" required placeholder="Where should we pick up?"></textarea>
-
-<label>Destination address</label>
-<textarea id="destination" required placeholder="Where should we deliver?"></textarea>
-
-<label>Estimated distance in kilometres</label>
-<input id="distance" type="number" min="1" placeholder="Enter distance in km" required>
-
-<p id="estimate">Estimated price: ₦0</p>
-
-<label>Payment method</label>
-<select id="payment">
+<input id="name" placeholder="Your Full Name" required>
+<input id="phone" placeholder="Your Phone Number" required>
+<input id="pickup" placeholder="Pickup Location" required>
+<input id="destination" placeholder="Delivery Location" required>
+<textarea id="details" placeholder="Package Details"></textarea>
+<select id="payment" required>
+<option value="">Choose Payment Method</option>
 <option>Cash</option>
-<option>Bank transfer</option>
+<option>Bank Transfer</option>
 </select>
-
-<button class="submit" type="submit">REQUEST DELIVERY</button>
+<button type="submit">Send Delivery Request</button>
 </form>
-<p class="small">Price shown is a preliminary estimate, not a confirmed delivery quote.</p>
 </div>
 </section>
 
 <section>
-<h2>Why Choose SWIFTRAY?</h2>
-<div class="cards">
-<div class="card">⚡<p>Fast Service</p></div>
-<div class="card">🤝<p>Reliable Delivery</p></div>
-<div class="card">📍<p>Delivery Tracking</p></div>
-<div class="card">💳<p>Flexible Payment</p></div>
-</div>
-</section>
-
-<section id="contact">
 <h2>Contact SWIFTRAY</h2>
-<div style="text-align:center">
-<p>Need a delivery? Contact us on WhatsApp.</p>
-<a class="btn" href="https://wa.me/2347018155601">CHAT ON WHATSAPP</a>
-<p>Abeokuta, Ogun State, Nigeria</p>
-</div>
+<p>📍 Abeokuta, Ogun State</p>
+<p>📞 07018155601</p>
+<a class="btn" href="https://wa.me/2347018155601">Chat With Us on WhatsApp</a>
 </section>
 
 <footer>
-<div class="logo">SWIFTRAY</div>
-<p>Fast. Reliable. Delivered.</p>
-<p>© 2026 SWIFTRAY. All rights reserved.</p>
+<h3>SWIFTRAY</h3>
+<p>Fast. Safe. Reliable.</p>
+<p>© 2026 SWIFTRAY. All Rights Reserved.</p>
 </footer>
 
 <script>
-const distance = document.getElementById('distance');
-const estimate = document.getElementById('estimate');
-
-distance.addEventListener('input', function(){
-  const km = Number(distance.value);
-  const price = km > 0 ? 1000 + km * 300 : 0;
-  estimate.textContent = 'Estimated price: ₦' + price.toLocaleString('en-NG');
-});
-
-document.getElementById('deliveryForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const message =
-    'SWIFTRAY DELIVERY REQUEST%0A' +
-    'Name: ' + encodeURIComponent(document.getElementById('name').value) +
-    '%0APhone: ' + encodeURIComponent(document.getElementById('phone').value) +
-    '%0AType: ' + encodeURIComponent(document.getElementById('type').value) +
-    '%0APickup: ' + encodeURIComponent(document.getElementById('pickup').value) +
-    '%0ADestination: ' + encodeURIComponent(document.getElementById('destination').value) +
-    '%0ADistance: ' + encodeURIComponent(distance.value) + ' km' +
-    '%0APayment: ' + encodeURIComponent(document.getElementById('payment').value);
-  window.open('https://wa.me/2347018155601?text=' + message,'_blank');
+document.getElementById("deliveryForm").addEventListener("submit",function(e){
+e.preventDefault();
+let message="SWIFTRAY DELIVERY REQUEST%0A"+
+"Name: "+encodeURIComponent(document.getElementById("name").value)+"%0A"+
+"Phone: "+encodeURIComponent(document.getElementById("phone").value)+"%0A"+
+"Pickup: "+encodeURIComponent(document.getElementById("pickup").value)+"%0A"+
+"Destination: "+encodeURIComponent(document.getElementById("destination").value)+"%0A"+
+"Package: "+encodeURIComponent(document.getElementById("details").value)+"%0A"+
+"Payment: "+encodeURIComponent(document.getElementById("payment").value);
+window.open("https://wa.me/23470181555601?text="+message,"_blank");
 });
 </script>
+
 </body>
 </html>
