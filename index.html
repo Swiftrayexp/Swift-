@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWIFTRAY | Fast. Reliable. Delivered.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#14233d;background:#f4f8ff}
+header{background:#0754c8;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
+.hero{background:linear-gradient(130deg,#0645a5,#1685ef);color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:42px;margin:0 0 12px}
+.hero p{font-size:18px}
+.btn{background:#ffca28;color:#14233d;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}
+section{padding:38px 7%}
+h2{text-align:center;color:#0754c8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card,.booking{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 15px #dce7f5}
+.card{text-align:center;font-weight:bold}
+.booking{max-width:600px;margin:auto}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #cbd7e8;border-radius:7px;font-size:16px}
+label{font-weight:bold}
+.submit{width:100%;background:#0754c8;color:white;border:0;padding:15px;border-radius:8px;font-size:17px;font-weight:bold}
+#estimate{font-size:20px;font-weight:bold;color:#0754c8}
+footer{background:#09264d;color:white;text-align:center;padding:30px}
+.small{font-size:13px;color:#61718a}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SWIFTRAY</div>
+<nav>
+<a href="#services">Services</a>
+<a href="#book">Book Delivery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>FAST. RELIABLE. DELIVERED.</h1>
+<p>Your trusted delivery service in Abeokuta and beyond.</p>
+<a href="#book" class="btn">BOOK A DELIVERY</a>
+</div>
+
+<section id="services">
+<h2>Our Delivery Services</h2>
+<div class="cards">
+<div class="card">📦<p>Parcel Delivery</p></div>
+<div class="card">🍔<p>Food Delivery</p></div>
+<div class="card">🛒<p>Grocery Shopping</p></div>
+<div class="card">📄<p>Documents</p></div>
+<div class="card">🛍️<p>Shopping Delivery</p></div>
+</div>
+</section>
+
+<section id="book">
+<h2>Book Your Delivery</h2>
+<div class="booking">
+<form id="deliveryForm">
+<label>Your full name</label>
+<input id="name" required placeholder="Enter your name">
+
+<label>Phone number</label>
+<input id="phone" type="tel" required placeholder="Your phone number">
+
+<label>Delivery type</label>
+<select id="type">
+<option>Parcel</option>
+<option>Food</option>
+<option>Groceries</option>
+<option>Shopping</option>
+<option>Documents</option>
+<option>Other</option>
+</select>
+
+<label>Pickup address</label>
+<textarea id="pickup" required placeholder="Where should we pick up?"></textarea>
+
+<label>Destination address</label>
+<textarea id="destination" required placeholder="Where should we deliver?"></textarea>
+
+<label>Estimated distance in kilometres</label>
+<input id="distance" type="number" min="1" placeholder="Enter distance in km" required>
+
+<p id="estimate">Estimated price: ₦0</p>
+
+<label>Payment method</label>
+<select id="payment">
+<option>Cash</option>
+<option>Bank transfer</option>
+</select>
+
+<button class="submit" type="submit">REQUEST DELIVERY</button>
+</form>
+<p class="small">Price shown is a preliminary estimate, not a confirmed delivery quote.</p>
+</div>
+</section>
+
+<section>
+<h2>Why Choose SWIFTRAY?</h2>
+<div class="cards">
+<div class="card">⚡<p>Fast Service</p></div>
+<div class="card">🤝<p>Reliable Delivery</p></div>
+<div class="card">📍<p>Delivery Tracking</p></div>
+<div class="card">💳<p>Flexible Payment</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact SWIFTRAY</h2>
+<div style="text-align:center">
+<p>Need a delivery? Contact us on WhatsApp.</p>
+<a class="btn" href="https://wa.me/2347018155601">CHAT ON WHATSAPP</a>
+<p>Abeokuta, Ogun State, Nigeria</p>
+</div>
+</section>
+
+<footer>
+<div class="logo">SWIFTRAY</div>
+<p>Fast. Reliable. Delivered.</p>
+<p>© 2026 SWIFTRAY. All rights reserved.</p>
+</footer>
+
+<script>
+const distance = document.getElementById('distance');
+const estimate = document.getElementById('estimate');
+
+distance.addEventListener('input', function(){
+  const km = Number(distance.value);
+  const price = km > 0 ? 1000 + km * 300 : 0;
+  estimate.textContent = 'Estimated price: ₦' + price.toLocaleString('en-NG');
+});
+
+document.getElementById('deliveryForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const message =
+    'SWIFTRAY DELIVERY REQUEST%0A' +
+    'Name: ' + encodeURIComponent(document.getElementById('name').value) +
+    '%0APhone: ' + encodeURIComponent(document.getElementById('phone').value) +
+    '%0AType: ' + encodeURIComponent(document.getElementById('type').value) +
+    '%0APickup: ' + encodeURIComponent(document.getElementById('pickup').value) +
+    '%0ADestination: ' + encodeURIComponent(document.getElementById('destination').value) +
+    '%0ADistance: ' + encodeURIComponent(distance.value) + ' km' +
+    '%0APayment: ' + encodeURIComponent(document.getElementById('payment').value);
+  window.open('https://wa.me/2347018155601?text=' + message,'_blank');
+});
+</script>
+</body>
+</html>
