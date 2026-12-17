@@ -89,19 +89,55 @@ footer{background:#082c59;color:white;text-align:center;padding:25px}
 <h3>SWIFTRAY</h3>
 <p>Fast. Safe. Reliable.</p>
 <p>© 2026 SWIFTRAY. All Rights Reserved.</p>
-</footer>
+</footer/>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-document.getElementById("deliveryForm").addEventListener("submit",function(e){
-e.preventDefault();
-let message="SWIFTRAY DELIVERY REQUEST%0A"+
-"Name: "+encodeURIComponent(document.getElementById("name").value)+"%0A"+
-"Phone: "+encodeURIComponent(document.getElementById("phone").value)+"%0A"+
-"Pickup: "+encodeURIComponent(document.getElementById("pickup").value)+"%0A"+
-"Destination: "+encodeURIComponent(document.getElementById("destination").value)+"%0A"+
-"Package: "+encodeURIComponent(document.getElementById("details").value)+"%0A"+
-"Payment: "+encodeURIComponent(document.getElementById("payment").value);
-window.open("https://wa.me/23470181555601?text="+message,"_blank");
+const SUPABASE_URL = "https://qitqqhvsfuwfrcbysogu.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_C458ljOwMFB5ghN6L5Cpzg_8_84z9fK";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("deliveryForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = this.querySelector("button[type='submit']");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  const orderId = crypto.randomUUID();
+
+  const order = {
+    id: orderId,
+    customer_name: document.getElementById("name").value,
+    customer_phone: document.getElementById("phone").value,
+    pickup_location: document.getElementById("pickup").value,
+    delivery_location: document.getElementById("destination").value,
+    package_details: document.getElementById("details").value,
+    payment_method: document.getElementById("payment").value
+  };
+
+  try {
+    const { error } = await supabaseClient
+      .from("orders")
+      .insert([order]);
+
+    if (error) throw error;
+
+    alert("Booking successful! Your Order ID is: " + orderId);
+
+    this.reset();
+
+  } catch (error) {
+    alert("Booking failed: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Delivery Request";
+  }
 });
 </script>
 
